@@ -1,0 +1,60 @@
+{
+  "name": "Animal-Adopt",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap/cds": "^9",
+    "express": "^4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@cap-js/cds-types": "^0.13.0",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "cds": {
+    "requires": {
+      "[development]": {
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "users1": {
+              "attr": {
+                "name": "Harshil Reddy"
+              },
+              "roles": [
+                "Adopter"
+              ]
+            },
+            "user2": {
+              "roles": [
+                "Adopter"
+              ]
+            },
+            "user3": {
+              "roles": [
+                "Admin"
+              ],
+              "password": "initial"
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-adopter": "cds watch --open ns.adopter/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/adopter"
+  ]
+}
